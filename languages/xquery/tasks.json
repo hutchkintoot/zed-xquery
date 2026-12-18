@@ -1,0 +1,19 @@
+[
+  {
+    "label": "XQuery: run $ZED_FILENAME",
+    "command": "basex-tools",
+    "args": ["run", "$ZED_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "tags": ["xquery-run"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "XQuery: run $ZED_FILENAME in this process (not on the server)",
+    "command": "basex-tools",
+    "args": ["run", "--local", "$ZED_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  }
+]

@@ -1,0 +1,16 @@
+name = "XQuery"
+grammar = "xquery"
+path_suffixes = ["xq", "xqm", "xql", "xqy", "xquery", "xqws"]
+block_comment = ["(: ", " :)"]
+word_characters = ["-", ".", ":"]
+autoclose_before = ";:.,=}])>"
+tab_size = 2
+brackets = [
+  { start = "(", end = ")", close = true, newline = true },
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "'", end = "'", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "`", end = "`", close = false, newline = false, not_in = ["string", "comment"] },
+  { start = "(:", end = ":)", close = true, newline = false, not_in = ["string", "comment"] },
+]
