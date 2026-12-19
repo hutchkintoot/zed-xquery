@@ -16,8 +16,8 @@
   },
   {
     "label": "XQuery: run selection",
-    "command": "basex-tools",
-    "args": ["run", "--query", "$ZED_SELECTED_TEXT"],
+    "command": "basex-tools run --query \"$BASEX_TOOLS_QUERY\"",
+    "env": { "BASEX_TOOLS_QUERY": "$ZED_SELECTED_TEXT" },
     "reveal": "always"
   }
 ]
