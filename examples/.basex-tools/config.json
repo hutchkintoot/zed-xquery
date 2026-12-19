@@ -1,0 +1,7 @@
+{
+  // To run queries on a BaseX server, uncomment this and set BASEX_PASSWORD:
+  // "server": { "host": "localhost", "port": 1984, "user": "admin", "passwordEnv": "BASEX_PASSWORD" },
+  "scenarios": [
+    { "name": "report", "query": "report.xq", "bind": { "limit": 2 } }
+  ]
+}

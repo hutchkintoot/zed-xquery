@@ -9,6 +9,8 @@ This extension adds the XQuery language to Zed:
 
 basex-tools checks queries with the BaseX you have installed, with your options, repository modules and databases. BaseX is not bundled.
 
+The [manual](docs/manual.md) walks through every feature with screenshots, using the sample project in [`examples/`](examples).
+
 ## Requirements
 
 - **BaseX**, found through `$BASEX_HOME` or the `basex` command on the `PATH`.

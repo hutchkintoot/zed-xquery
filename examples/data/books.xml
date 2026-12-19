@@ -1,0 +1,22 @@
+<books>
+  <book year="1851">
+    <title>Moby-Dick</title>
+    <author>Herman Melville</author>
+  </book>
+  <book year="1813">
+    <title>Pride and Prejudice</title>
+    <author>Jane Austen</author>
+  </book>
+  <book year="1925">
+    <title>The Great Gatsby</title>
+    <author>F. Scott Fitzgerald</author>
+  </book>
+  <book year="1847">
+    <title>Jane Eyre</title>
+    <author>Charlotte Brontë</author>
+  </book>
+  <book year="1869">
+    <title>War and Peace</title>
+    <author>Leo Tolstoy</author>
+  </book>
+</books>
