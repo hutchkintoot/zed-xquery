@@ -61,6 +61,7 @@ The ▶ next to a main module's query body, or **task: spawn**, offers:
 
 - **XQuery: run FILE**: runs `basex-tools run FILE`. The query runs on the BaseX server in the project's `.basex-tools/config.json` if there is one, else in-process, with that file's scenario settings (external variables, context, output file).
 - **XQuery: run FILE in this process**: the same with `--local`.
+- **XQuery: run selection**: runs the selected text with `basex-tools run --query`. It appears only when text is selected. To run an unsaved buffer, select everything (ctrl-a), then **task: spawn**. The query runs from the project folder, and error lines count from the start of the selection. This needs a basex-tools with `--query`.
 
 Errors appear as `file:line:column: error [CODE] message`, which Zed's terminal links to the source. The configuration file is described in [basex-tools' README](https://github.com/hutchkintoot/basex-tools#running-queries).
 

@@ -15,5 +15,11 @@
     "args": ["run", "--local", "$ZED_FILE"],
     "cwd": "$ZED_WORKTREE_ROOT",
     "reveal": "always"
+  },
+  {
+    "label": "XQuery: run selection",
+    "command": "basex-tools",
+    "args": ["run", "--query", "$ZED_SELECTED_TEXT"],
+    "reveal": "always"
   }
 ]
