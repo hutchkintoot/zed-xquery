@@ -15,16 +15,17 @@ The [manual](docs/manual.md) walks through every feature with screenshots, using
 
 - **BaseX**, found through `$BASEX_HOME` or the `basex` command on the `PATH`.
 - **Java 21 or newer.**
-- **basex-tools.** Install its `basex-tools` launcher on the `PATH` with `make install` in a clone of basex-tools. The language server then starts through it, and the run tasks need it. Without the launcher, the extension runs a jar given in the `jar` setting, or one downloaded from basex-tools' latest release.
+- **For the run tasks**, the `basex-tools` launcher on the `PATH`: run `make install` in a clone of [basex-tools](https://github.com/hutchkintoot/basex-tools) (this needs Maven). The language server doesn't need the launcher. Without it, the extension downloads basex-tools from its latest release the first time Zed opens an XQuery file, or runs the jar given in the `jar` setting. When the launcher is on the `PATH`, the language server starts through it too, so the run tasks and the editor use the same basex-tools.
 
 ## Install
 
-Until it's in Zed's extension registry, install it as a dev extension. You need Rust installed with rustup, which Zed uses to compile dev extensions, and Zed must be restarted after installing Rust so it finds `cargo`.
-
-1. Clone this repository.
-2. In Zed, run **zed: install dev extension** from the command palette and choose the clone.
+In Zed, open the Extensions page (**zed: extensions** in the command palette), search for **XQuery (BaseX)** and install it. To work on the extension itself, see [Development](#development).
 
 `.xq`, `.xqm`, `.xql`, `.xqy`, `.xquery` and `.xqws` files open as **XQuery**.
+
+### Other XQuery extensions
+
+Zed's registry also has an extension named [XQuery](https://github.com/lorcroce/zed-xquery), which provides highlighting with [grantmacken's grammar](https://github.com/grantmacken/tree-sitter-xquery). This extension adds a grammar for XQuery 4.0, a language server, and run tasks, all based on BaseX. Both extensions define a language named **XQuery**, so install only one of them.
 
 ## Settings
 
@@ -69,6 +70,26 @@ Zed offers no tasks in a buffer that has never been saved, so save a query to a 
 
 Errors appear as `file:line:column: error [CODE] message`, which Zed's terminal links to the source. The configuration file is described in [basex-tools' README](https://github.com/hutchkintoot/basex-tools#running-queries).
 
-## Licence
+## Development
 
-MIT.
+To try a change, install the extension from a clone as a dev extension. You need Rust installed with rustup, which Zed uses to compile dev extensions, and Zed must be restarted after installing Rust so it finds `cargo`.
+
+1. Uninstall XQuery (BaseX) from the Extensions page if it is installed from the registry.
+2. Clone this repository.
+3. In Zed, run **zed: install dev extension** from the command palette and choose the clone.
+
+```sh
+cargo fmt --check
+cargo clippy --release --target wasm32-wasip2 -- -D warnings
+cargo build --release --target wasm32-wasip2    # check that the extension compiles
+```
+
+CI (`.github/workflows/ci.yml`) runs the same three on pushes to `main` and on pull requests, and checks that `languages/xquery/tasks.json` parses.
+
+After changing the extension, use **Rebuild** on it in Zed's Extensions page. To work on the language server at the same time, build basex-tools and point the `jar` setting at it, or run `make install` there. After changing the jar, run **editor: restart language server**.
+
+To work on the grammar, point `[grammars.xquery]` in `extension.toml` at a local checkout of tree-sitter-xquery and a commit in it, as the comment there shows.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
