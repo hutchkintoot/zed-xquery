@@ -8,6 +8,7 @@ The screenshots come from the sample project in [`examples/`](../examples). Open
 - [The sample project](#the-sample-project)
 - [Editing](#editing)
 - [Running queries](#running-queries)
+- [Querying an open XML document](#querying-an-open-xml-document)
 - [Troubleshooting](#troubleshooting)
 
 ## Setting up
@@ -160,6 +161,56 @@ The task appears only while text is selected. Error lines count from the start o
 ### Errors
 
 Query errors are printed as `file:line:column: error [CODE] message`, also when they happen in an imported module. Ctrl-click the location in the terminal to jump there.
+
+## Querying an open XML document
+
+You can run XPath and XQuery on the XML document you are editing. XML files belong to Zed's XML extension, and an extension can't add tasks to another one's language, so this takes a little configuration of your own. It needs a `basex-tools` that has the `query` command (`basex-tools help` lists it).
+
+Add the task with **zed: open tasks**:
+
+```json
+[
+  {
+    "label": "XML: query this document",
+    "command": "basex-tools",
+    "args": ["query", "$ZED_FILE"],
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]
+```
+
+And a key for it with **zed: open keymap file**:
+
+```json
+[
+  {
+    "context": "Editor && extension == xml",
+    "bindings": {
+      "alt-x": ["task::Spawn", { "task_name": "XML: query this document" }]
+    }
+  }
+]
+```
+
+Press the key in an XML file, and type a query in the terminal:
+
+```
+books.xml> //book[@year < 1850]/title
+<title>Pride and Prejudice</title>
+<title>Jane Eyre</title>
+2 items
+books.xml> :open
+```
+
+- The task saves the file when it starts. After that, save your edits before you query again: every query reads the file anew.
+- The document's namespace prefixes work without declaring them, and names without a prefix match in any namespace, so `//title` finds DocBook titles.
+- `:open` opens the last result in an editor tab. Up and down recall earlier queries. `:quit` or Ctrl-D ends.
+- Updating expressions change only a copy in memory, never the file.
+
+Zed can't limit a task of yours to one language, so **task: spawn** also lists it for other files.
 
 ## Troubleshooting
 
