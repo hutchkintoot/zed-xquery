@@ -70,6 +70,10 @@ Zed offers no tasks in a buffer that has never been saved, so save a query to a 
 
 Errors appear as `file:line:column: error [CODE] message`, which Zed's terminal links to the source. The configuration file is described in [basex-tools' README](https://github.com/hutchkintoot/basex-tools#running-queries).
 
+## Querying an open XML document
+
+`basex-tools query FILE` asks for XPath and XQuery expressions and runs them on an XML document. An extension can't add tasks to another extension's language, so to use it on XML files, add a task and a key to your own configuration. The [manual](docs/manual.md#querying-an-open-xml-document) has both, ready to copy.
+
 ## Development
 
 To try a change, install the extension from a clone as a dev extension. You need Rust installed with rustup, which Zed uses to compile dev extensions, and Zed must be restarted after installing Rust so it finds `cargo`.
